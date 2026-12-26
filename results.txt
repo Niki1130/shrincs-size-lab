@@ -1,0 +1,154 @@
+Single record round trips: 5348
+Mean raw bytes over first n uses of one key. Max and total span 256 uses.
+Profile |      1       4       8      16      32      64     128     256 | max | total
+      0 |  548.00  572.00  604.00  668.50  797.50 1054.25 1566.62 2590.75 |4615 | 663232
+  Leaf depths: 1..255,255
+      1 |  660.00  660.00  660.00  660.00  660.00  660.00  660.00  660.00 | 660 | 168960
+  Leaf depths: {8: 256}
+      2 |  548.00  640.50  658.75  667.88  672.44  674.72  675.86  676.43 | 677 | 173166
+  Leaf depths: {1: 1, 8: 1, 9: 254}
+      3 |  548.00  616.50  654.75  673.88  683.44  688.22  690.61  691.80 | 693 | 177102
+  Leaf depths: {1: 1, 2: 1, 9: 2, 10: 252}
+      4 |  548.00  596.25  648.62  678.81  693.91  701.45  705.23  707.11 | 709 | 181021
+  Leaf depths: {1: 1, 2: 1, 3: 1, 10: 3, 11: 250}
+      5 |  548.00  572.00  640.50  682.75  703.88  714.44  719.72  722.36 | 725 | 184924
+  Leaf depths: {1: 1, 2: 1, 3: 1, 4: 1, 11: 4, 12: 248}
+      6 |  548.00  592.00  610.00  627.00  643.50  660.25  676.62  692.81 | 709 | 177360
+  Leaf depths: {1: 1, 4: 1, 5: 2, 6: 4, 7: 8, 8: 16, 9: 32, 10: 64, 11: 128}
+      7 |  596.00  596.00  596.00  597.00  661.00  701.00  721.00  731.00 | 741 | 187136
+  Leaf depths: {4: 15, 5: 1, 12: 16, 13: 224}
+Storage batches from index 0, including four header bytes
+0 [(2, 1080), (4, 2140), (8, 4260), (16, 8500), (32, 16980), (64, 33940), (128, 67860), (256, 135684)]
+1 [(2, 1176), (4, 2220), (8, 4324), (16, 8548), (32, 17012), (64, 33956), (128, 67860), (256, 135684)]
+2 [(2, 1176), (4, 2220), (8, 4324), (16, 8548), (32, 17012), (64, 33956), (128, 67860), (256, 135684)]
+3 [(2, 1080), (4, 2220), (8, 4324), (16, 8548), (32, 17012), (64, 33956), (128, 67860), (256, 135684)]
+4 [(2, 1080), (4, 2236), (8, 4324), (16, 8548), (32, 17012), (64, 33956), (128, 67860), (256, 135684)]
+5 [(2, 1080), (4, 2140), (8, 4324), (16, 8548), (32, 17012), (64, 33956), (128, 67860), (256, 135684)]
+6 [(2, 1112), (4, 2156), (8, 4276), (16, 8500), (32, 16996), (64, 33940), (128, 67860), (256, 135684)]
+7 [(2, 1112), (4, 2156), (8, 4260), (16, 8500), (32, 17012), (64, 33956), (128, 67860), (256, 135684)]
+Lowest cumulative size among eight profiles, ties favor the lowest profile ID
+  n = 1 to 7 profile 0
+  n = 8 to 23 profile 7
+  n = 24 to 63 profile 6
+  n = 64 to 256 profile 1
+Small codewords checked exhaustively: 810
+m b middle_count full_chain_steps SF_d1 SF_d8 SL (512 round trips per row)
+34 16 1287155674008337910149577743336952677632 510 578 690 5697
+33 17 568021974150156464382639642903912103953 528 562 674 5617
+32 19 1066186215309880280459696607374285586723 576 546 658 5537
+31 21 1147546986527585187589488560994120185831 620 530 642 5457
+30 23 776725564774258301955103198084697395485 660 514 626 5377
+29 25 354572006317898643948296875478550326875 696 498 610 5297
+28 29 793562886355929534290749985942604556213 784 482 594 5217
+27 32 360144200918305290884022994456518246144 837 466 578 5137
+26 37 432207278147913121879332477282241636531 936 450 562 5057
+25 43 438800195137855681858496742670099939451 1050 434 546 4977
+24 51 527058919891503752817929257532413468341 1200 418 530 4897
+23 60 376846494494701490445764205499589094000 1357 402 514 4817
+6144 rank round trips passed. This checks only the encoding.
+k, raw, batch, savings %, model expectation 2 11554 11522 0.277 11536.9
+k, raw, batch, savings %, model expectation 4 23108 23058 0.216 23022.48
+k, raw, batch, savings %, model expectation 8 46216 45922 0.636 45917.29
+k, raw, batch, savings %, model expectation 16 92432 91714 0.777 91527.49
+16 stateless signatures verified, 4 batches restored exactly, 12 rejection tests passed.
+Model 16 mean per signature 5720.468
+Model 64 mean per signature 5664.301
+Model 256 mean per signature 5546.432
+Single record round trips: 5348
+Profile 0 signatures 256 raw 663232 packed 662695 first 545 mean packed 2588.6523
+  Start, count, raw, batch: 0 2 1112 1080
+  Start, count, raw, batch: 0 4 2288 2140
+  Start, count, raw, batch: 0 8 4832 4260
+  Start, count, raw, batch: 0 16 10696 8500
+  Start, count, raw, batch: 0 32 25520 16980
+  Start, count, raw, batch: 0 64 67472 33940
+  Start, count, raw, batch: 0 128 200528 67860
+  Start, count, raw, batch: 0 256 663232 135684
+  Start, count, raw, batch: 3 16 11470 8548
+  Start, count, raw, batch: 91 17 36295 10486
+  Start, count, raw, batch: 249 7 32065 7698
+Profile 1 signatures 256 raw 168960 packed 168447 first 658 mean packed 657.9961
+  Start, count, raw, batch: 0 2 1320 1176
+  Start, count, raw, batch: 0 4 2640 2220
+  Start, count, raw, batch: 0 8 5280 4324
+  Start, count, raw, batch: 0 16 10560 8548
+  Start, count, raw, batch: 0 32 21120 17012
+  Start, count, raw, batch: 0 64 42240 33956
+  Start, count, raw, batch: 0 128 84480 67860
+  Start, count, raw, batch: 0 256 168960 135684
+  Start, count, raw, batch: 3 16 10560 8612
+  Start, count, raw, batch: 91 17 11220 9142
+  Start, count, raw, batch: 249 7 4620 3810
+Profile 2 signatures 256 raw 173166 packed 172439 first 545 mean packed 673.5898
+  Start, count, raw, batch: 0 2 1208 1176
+  Start, count, raw, batch: 0 4 2562 2220
+  Start, count, raw, batch: 0 8 5270 4324
+  Start, count, raw, batch: 0 16 10686 8548
+  Start, count, raw, batch: 0 32 21518 17012
+  Start, count, raw, batch: 0 64 43182 33956
+  Start, count, raw, batch: 0 128 86510 67860
+  Start, count, raw, batch: 0 256 173166 135684
+  Start, count, raw, batch: 3 16 10832 8628
+  Start, count, raw, batch: 91 17 11509 9158
+  Start, count, raw, batch: 249 7 4739 3826
+Profile 3 signatures 256 raw 177102 packed 176423 first 545 mean packed 689.1523
+  Start, count, raw, batch: 0 2 1112 1080
+  Start, count, raw, batch: 0 4 2466 2220
+  Start, count, raw, batch: 0 8 5238 4324
+  Start, count, raw, batch: 0 16 10782 8548
+  Start, count, raw, batch: 0 32 21870 17012
+  Start, count, raw, batch: 0 64 44046 33956
+  Start, count, raw, batch: 0 128 88398 67860
+  Start, count, raw, batch: 0 256 177102 135684
+  Start, count, raw, batch: 3 16 11072 8628
+  Start, count, raw, batch: 91 17 11781 9174
+  Start, count, raw, batch: 249 7 4851 3842
+Profile 4 signatures 256 raw 181021 packed 180411 first 545 mean packed 704.7305
+  Start, count, raw, batch: 0 2 1112 1080
+  Start, count, raw, batch: 0 4 2385 2236
+  Start, count, raw, batch: 0 8 5189 4324
+  Start, count, raw, batch: 0 16 10861 8548
+  Start, count, raw, batch: 0 32 22205 17012
+  Start, count, raw, batch: 0 64 44893 33956
+  Start, count, raw, batch: 0 128 90269 67860
+  Start, count, raw, batch: 0 256 181021 135684
+  Start, count, raw, batch: 3 16 11296 8628
+  Start, count, raw, batch: 91 17 12053 9190
+  Start, count, raw, batch: 249 7 4963 3858
+Profile 5 signatures 256 raw 184924 packed 184354 first 545 mean packed 720.1328
+  Start, count, raw, batch: 0 2 1112 1080
+  Start, count, raw, batch: 0 4 2288 2140
+  Start, count, raw, batch: 0 8 5124 4324
+  Start, count, raw, batch: 0 16 10924 8548
+  Start, count, raw, batch: 0 32 22524 17012
+  Start, count, raw, batch: 0 64 45724 33956
+  Start, count, raw, batch: 0 128 92124 67860
+  Start, count, raw, batch: 0 256 184924 135684
+  Start, count, raw, batch: 3 16 11407 8628
+  Start, count, raw, batch: 91 17 12325 9206
+  Start, count, raw, batch: 249 7 5075 3874
+Profile 6 signatures 256 raw 177360 packed 176740 first 545 mean packed 690.3906
+  Start, count, raw, batch: 0 2 1144 1112
+  Start, count, raw, batch: 0 4 2368 2156
+  Start, count, raw, batch: 0 8 4880 4276
+  Start, count, raw, batch: 0 16 10032 8500
+  Start, count, raw, batch: 0 32 20592 16996
+  Start, count, raw, batch: 0 64 42256 33940
+  Start, count, raw, batch: 0 128 86608 67860
+  Start, count, raw, batch: 0 256 177360 135684
+  Start, count, raw, batch: 3 16 10256 8612
+  Start, count, raw, batch: 91 17 11781 9174
+  Start, count, raw, batch: 249 7 4963 3858
+Profile 7 signatures 256 raw 187136 packed 186593 first 594 mean packed 728.8789
+  Start, count, raw, batch: 0 2 1192 1112
+  Start, count, raw, batch: 0 4 2384 2156
+  Start, count, raw, batch: 0 8 4768 4260
+  Start, count, raw, batch: 0 16 9552 8500
+  Start, count, raw, batch: 0 32 21152 17012
+  Start, count, raw, batch: 0 64 44864 33956
+  Start, count, raw, batch: 0 128 92288 67860
+  Start, count, raw, batch: 0 256 187136 135684
+  Start, count, raw, batch: 3 16 9939 8612
+  Start, count, raw, batch: 91 17 12597 9222
+  Start, count, raw, batch: 249 7 5187 3890
+2048 stateful signatures verified, 88 batches restored exactly, 192 rejection tests passed.
